@@ -1,0 +1,42 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: postgres_db
+    restart: always
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: dhbw
+    ports:
+      - "5432:5432"
+    volumes:
+      # Map a local folder for database files (created if missing)
+      - ./data/postgres:/var/lib/postgresql/data
+    networks:
+      - backend
+    # healthcheck:
+    #   test: ["CMD-SHELL", "pg_isready -U dhbw"]
+    #   interval: 10s
+    #   timeout: 5s
+    #   retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@admin.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    volumes:
+      # Map a local folder for pgAdmin configuration & sessions
+      - ./data/pgadmin:/var/lib/pgadmin
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge

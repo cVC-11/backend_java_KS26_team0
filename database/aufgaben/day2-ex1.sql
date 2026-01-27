@@ -1,3 +1,7 @@
+DROP TABLE IF EXISTS Customers;
+DROP TABLE IF EXISTS People;
+DROP TABLE IF EXISTS Shippings;
+DROP TABLE IF EXISTS Orders;
 CREATE TABLE people (id INT PRIMARY KEY, first_name TEXT, last_name TEXT, birthday TEXT, town TEXT, country TEXT, married TEXT);
 INSERT INTO people VALUES(1,'Homer','Simpson','1959-04-20','Springfield','USA','Y');
 INSERT INTO people VALUES(2,'Peter','Parker','1994-01-31','New York','USA','N');

@@ -1,5 +1,7 @@
 require('dotenv').config();
 const express = require('express');
+const swaggerUi = require('swagger-ui-express');
+const specs = require('./src/swagger');
 const pool = require('./src/db');
 const peopleRoutes = require('./src/routes/people');
 
@@ -10,9 +12,22 @@ const PORT = process.env.PORT || 3000;
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Swagger UI
+app.use('/docs', swaggerUi.serve, swaggerUi.setup(specs, {
+  swaggerOptions: {
+    url: '/openapi.json',
+  },
+}));
+
+// OpenAPI spec endpoint
+app.get('/openapi.json', (req, res) => {
+  res.setHeader('Content-Type', 'application/json');
+  res.send(specs);
+});
+
 // Root endpoint
 app.get('/', (req, res) => {
-  res.json({ message: 'People API' });
+  res.json({ message: 'People API - Docs available at /docs' });
 });
 
 // Health check endpoint

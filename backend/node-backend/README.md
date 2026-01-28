@@ -59,6 +59,12 @@ npm start
 - `PUT /api/people/{id}` - Update a person
 - `DELETE /api/people/{id}` - Delete a person
 
+### Swagger UI
+
+Access the Swagger UI at: `http://localhost:3000/docs`
+
+The OpenAPI specification is available at: `http://localhost:3000/openapi.json`
+
 ## Health Check Endpoints
 
 - `GET /health` - Basic health check

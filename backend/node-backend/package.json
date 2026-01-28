@@ -14,7 +14,10 @@
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "joi": "^17.11.0",
-    "pg": "^8.17.2"
+    "joi-to-swagger": "^6.2.0",
+    "pg": "^8.17.2",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0"
   },
   "devDependencies": {
     "nodemon": "^3.1.11"

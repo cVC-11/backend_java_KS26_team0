@@ -4,8 +4,24 @@ const Person = require('../models');
 const schemas = require('../schemas');
 
 /**
- * GET /api/people
- * Get all people from the database
+ * @swagger
+ * /api/people:
+ *   get:
+ *     summary: Get all people
+ *     description: Retrieves a list of all people from the database
+ *     tags:
+ *       - People
+ *     responses:
+ *       200:
+ *         description: A list of people
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Person'
+ *       500:
+ *         description: Server error
  */
 router.get('/', async (req, res) => {
   try {
@@ -18,8 +34,31 @@ router.get('/', async (req, res) => {
 });
 
 /**
- * GET /api/people/:person_id
- * Get a person by ID
+ * @swagger
+ * /api/people/{person_id}:
+ *   get:
+ *     summary: Get a person by ID
+ *     description: Retrieves a specific person by their ID
+ *     tags:
+ *       - People
+ *     parameters:
+ *       - in: path
+ *         name: person_id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: The person ID
+ *     responses:
+ *       200:
+ *         description: A person object
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Person'
+ *       404:
+ *         description: Person not found
+ *       500:
+ *         description: Server error
  */
 router.get('/:person_id', async (req, res) => {
   try {
@@ -40,8 +79,32 @@ router.get('/:person_id', async (req, res) => {
 });
 
 /**
- * POST /api/people
- * Create a new person
+ * @swagger
+ * /api/people:
+ *   post:
+ *     summary: Create a new person
+ *     description: Creates a new person in the database. 
+ *     tags:
+ *       - People
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/PersonCreate'
+ *     responses:
+ *       201:
+ *         description: Person created successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Person'
+ *       400:
+ *         description: Validation error
+ *       409:
+ *         description: Person with this ID already exists
+ *       500:
+ *         description: Server error
  */
 router.post('/', async (req, res) => {
   try {
@@ -71,8 +134,39 @@ router.post('/', async (req, res) => {
 });
 
 /**
- * PUT /api/people/:person_id
- * Update an existing person
+ * @swagger
+ * /api/people/{person_id}:
+ *   put:
+ *     summary: Update a person
+ *     description: Updates an existing person by ID. Only provided fields will be updated.
+ *     tags:
+ *       - People
+ *     parameters:
+ *       - in: path
+ *         name: person_id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: The person ID
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/PersonUpdate'
+ *     responses:
+ *       200:
+ *         description: Person updated successfully
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/Person'
+ *       400:
+ *         description: Validation error
+ *       404:
+ *         description: Person not found
+ *       500:
+ *         description: Server error
  */
 router.put('/:person_id', async (req, res) => {
   try {
@@ -104,8 +198,27 @@ router.put('/:person_id', async (req, res) => {
 });
 
 /**
- * DELETE /api/people/:person_id
- * Delete a person by ID
+ * @swagger
+ * /api/people/{person_id}:
+ *   delete:
+ *     summary: Delete a person
+ *     description: Deletes a person by ID
+ *     tags:
+ *       - People
+ *     parameters:
+ *       - in: path
+ *         name: person_id
+ *         schema:
+ *           type: integer
+ *         required: true
+ *         description: The person ID
+ *     responses:
+ *       204:
+ *         description: Person deleted successfully
+ *       404:
+ *         description: Person not found
+ *       500:
+ *         description: Server error
  */
 router.delete('/:person_id', async (req, res) => {
   try {

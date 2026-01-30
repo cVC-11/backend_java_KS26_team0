@@ -10,6 +10,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 /**
  * Doc
  */
+
+// test
+
 public class Person extends PanacheEntityBase {
     
     @Id

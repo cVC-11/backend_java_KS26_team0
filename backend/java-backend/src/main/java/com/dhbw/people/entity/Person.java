@@ -7,6 +7,9 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 @Entity
 @Table(name = "people")
 @JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler", "persistentClass"}, ignoreUnknown = true)
+/**
+ * Doc
+ */
 public class Person extends PanacheEntityBase {
     
     @Id
